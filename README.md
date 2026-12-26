@@ -55,25 +55,21 @@ and joiners do not fit them.
 
 ## Parts
 
-| Part | Class | Per rack | IoU mini / micro / nano |
-|---|---|---|---|
-| Y bar, left | `YBar` | 2 | 0.9983 / 0.9984 / 0.9985 |
-| Y bar, right | `YBar(side="right")` | 2 | 0.9985 / 0.9984 / 0.9987 |
-| X bar | `XBar` | 4 | 0.9999 / 0.9999 / 0.9999 |
-| Main rail | `MainRail` | 4 | 0.9996 / 0.9997 / 0.9997 |
-| Side wall, left | `SideWall` | 1 | 0.9991 / 0.9980 / 0.9991 |
-| Side wall, right | `SideWall(side="right")` | 1 | 0.9988 / 0.9988 / 0.9987 |
-| Base plate | `XYPlate` | 2 | 1.0000 / 1.0000 / 0.9958 |
-| Feet | `RackFeet` | 2 | 0.9997 / 0.9997 / 0.9996 |
-| Joiner, to stack racks | `RackJoiner` | option | 0.9993 / 0.9993 / 0.9993 |
-| Single foot | `StackConnectorBottom` | option | 0.9995 / 0.9995 / 0.9995 |
-| Loose hinge seat | `HingeModule` | option | 1.0000 / 1.0000 / 1.0000 |
-| Loose magnet seat, left | `MagnetModule(side="left")` | option | 1.0000 / 1.0000 / 1.0000 |
-| Loose magnet seat, right | `MagnetModule` | option | 1.0000 / 1.0000 / 1.0000 |
-
-IoU is the shared volume of two shapes divided by their combined volume; 1 is a
-perfect match. All 39 scores compare with the published STL files of the three
-sizes; `validation/targets.json` lists what is compared with what.
+| Part | Class | Per rack |
+|---|---|---|
+| Y bar, left | `YBar` | 2 |
+| Y bar, right | `YBar(side="right")` | 2 |
+| X bar | `XBar` | 4 |
+| Main rail | `MainRail` | 4 |
+| Side wall, left | `SideWall` | 1 |
+| Side wall, right | `SideWall(side="right")` | 1 |
+| Base plate | `XYPlate` | 2 |
+| Feet | `RackFeet` | 2 |
+| Joiner, to stack racks | `RackJoiner` | option |
+| Single foot | `StackConnectorBottom` | option |
+| Loose hinge seat | `HingeModule` | option |
+| Loose magnet seat, left | `MagnetModule(side="left")` | option |
+| Loose magnet seat, right | `MagnetModule` | option |
 
 Simpler than the original: the small snap ridges have flat ends. The curves are
 true arcs, the original's have 64 sides; only the rounded lower edges of the Y
@@ -86,10 +82,10 @@ Every joint has a named anchor on both parts (`x_bar_front` and `near`,
 `cadbuildr-stdlib`. The screws, nuts, pins and magnets are not in the
 assembly.
 
-## Not remade
+## Not included
 
 - Trays, enclosed box, patch panel, angle brackets and the device catalog. The
-  original publishes them as OpenSCAD source only, with no mesh to compare with.
+  original publishes them as OpenSCAD source only.
 - The evaluation print (`eval_P`), cut from three of the parts above, and
   `yBar_P.stl`, which no current print file makes.
 - The top handle, which has no print file.

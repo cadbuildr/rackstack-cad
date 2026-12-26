@@ -1,6 +1,5 @@
 id,requirement,value,verification,status
-R01,One rack profile drives every part,"mini, micro and nano from the same classes",validation/targets.json,met
-R02,Printed parts match the original,intersection over union 0.97 or better,validation/targets.json,met
+R01,One rack profile drives every part,"mini, micro and nano from the same classes",test_printed_part,met
 R03,Every printed part is one closed solid,39 of 39,test_printed_part,met
 R04,Frame without side walls,20 mm narrower,test_frame_without_side_walls,met
 R05,Rails for 10 inch panels,"236.525 mm between holes, EIA-310 heights",test_ten_inch_rack,met

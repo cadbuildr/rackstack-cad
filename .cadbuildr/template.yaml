@@ -9,5 +9,4 @@ models:
 guidance: |
   rackstack/profile.py holds the rack profile, the print clearances and every
   size two parts share. Change it first; all parts and the assembly in
-  rackstack/frame.py follow. validation/targets.json lists the parts compared
-  with the original files.
+  rackstack/frame.py follow.
