@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rackstack, the printable mini rack, as code</title>
+<meta name="description" content="The rackstack printable mini rack as parametric CAD code. Swing the walls open in 3D, take it apart, and switch between four sizes.">
+<meta property="og:title" content="Rackstack, the printable mini rack, as code">
+<meta property="og:description" content="The rackstack printable mini rack as parametric CAD code. Swing the walls open in 3D, take it apart, and switch between four sizes.">
+<meta property="og:image" content="https://cadbuildr--rackstack.cadbuildr.io/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#8fb7c2">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/landmark.css">
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+<a class="skip" href="#record">Skip the 3D tour</a>
+<div class="backdrop" aria-hidden="true"></div>
+<canvas id="stage" tabindex="0" role="img" aria-label="3D model of the rackstack mini rack. Drag to turn it."></canvas>
+<div id="marks" aria-hidden="true"></div>
+<p class="wait" role="status">Loading the rack</p>
+<header class="bar"><a href="https://hub.cadbuildr.com/projects/cadbuildr/rackstack">CADbuildr</a><a href="#explore">Try the sizes</a></header>
+
+<main>
+<div class="story">
+  <section class="first" data-view='{"show":["lower","lower_plate","feet","rails","wall_left","wall_right","upper","upper_plate"],"az":-32,"el":16,"at":[0,0,7],"span":29,"wide":46,"ground":0.35,"sky":["#cfe3e6","#8fb7c2"],"ink":["#0f262f"]}'>
+    <div class="say">
+      <h1>Rackstack</h1>
+      <p>A mini rack for home labs that you print yourself. Here its frame is written as Python code. Scroll to open it. Drag to turn it.</p>
+    </div>
+  </section>
+  <section data-view='{"show":["lower","lower_plate","feet","rails","wall_left","wall_right","upper","upper_plate"],"wall":108,"right":0,"az":-38,"el":20,"at":[-7,0,7],"span":34,"wide":64,"ground":0.35,"sky":["#f6e7c8","#e3b868"],"ink":["#2d2005"]}'>
+    <div class="say">
+      <h2>The walls swing open</h2>
+      <p>Each side wall turns on two steel pins at the back and is held shut by magnets at the front. No tools, so you can reach the cables.</p>
+      <dl class="facts"><div><dt>steel pins in the hinges</dt><dd class="fig">4</dd></div><div><dt>small magnets</dt><dd class="fig">8</dd></div></dl>
+    </div>
+  </section>
+  <section data-view='{"show":["lower","lower_plate","feet","rails","wall_left","wall_right","upper","upper_plate"],"apart":1,"az":-28,"el":13,"at":[0,0,13.5],"span":46,"wide":60,"ground":0.12,"sky":["#dfe9e4","#a4c4b4"],"ink":["#12291f"]}'>
+    <div class="say">
+      <h2>Eight prints, eighteen pieces</h2>
+      <p>Turn the lower bars over and they are the upper bars. One rail fits all four corners. The X bars slide into dovetails, and screws hold the joints.</p>
+      <dl class="facts"><div><dt>screws and nuts, all M3</dt><dd class="fig">28 + 28</dd></div><div><dt>printed pieces</dt><dd class="fig">18</dd></div></dl>
+    </div>
+  </section>
+  <section data-view='{"show":["nano","mini","lower","lower_plate","feet","rails","wall_left","wall_right","upper","upper_plate"],"row":true,"az":-24,"el":17,"at":[2,0,7],"span":30,"wide":98,"ground":0.3,"sky":["#e9e4ef","#b9aed0"],"ink":["#211838"]}'>
+    <div class="say">
+      <h2>One profile, three sizes</h2>
+      <p>All parts read the same few numbers: width, depth and how many holes. Change one and the bars, rails, walls, plates and feet follow.</p>
+      <p>These are the three sizes the project publishes: nano, micro and mini.</p>
+      <dl class="facts"><div><dt>mm, the largest device from nano to mini</dt><dd class="fig">105–205</dd></div><div><dt>parts compared with the original</dt><dd class="fig">39</dd></div></dl>
+    </div>
+  </section>
+  <section data-view='{"show":["ten"],"az":-30,"el":15,"at":[0,0,8.8],"span":33,"wide":54,"ground":0.35,"sky":["#f3dcd2","#d99a80"],"ink":["#33140a"]}'>
+    <div class="say">
+      <h2>And one for 10 inch panels</h2>
+      <p>A new size, from the same code. Its rails have the standard hole spacing for 10 inch equipment. It has no side walls, because the panels are too wide for them.</p>
+      <p>It has not been printed yet.</p>
+      <dl class="facts"><div><dt>mm between the holes, side to side</dt><dd class="fig">236.5</dd></div><div><dt>rack units high</dt><dd class="fig">4</dd></div></dl>
+    </div>
+  </section>
+  <section id="explore" class="play" data-view='{"free":true,"show":["lower","lower_plate","feet","rails","wall_left","wall_right","upper","upper_plate"],"az":-32,"el":18,"at":[0,0,7.5],"span":33,"wide":46,"ground":0.35,"sky":["#cfe3e6","#8fb7c2"],"ink":["#0f262f"]}'>
+    <div class="sheet">
+      <h2>Your turn</h2>
+      <p class="hint">Pick a size. Drag to turn the rack.</p>
+      <div class="sizes" role="group" aria-label="Size"><button data-size="nano" aria-pressed="false">Nano</button><button data-size="micro" aria-pressed="true">Micro</button><button data-size="mini" aria-pressed="false">Mini</button><button data-size="ten" aria-pressed="false">10 inch</button></div>
+      <p class="size" data-of="nano" hidden>153 × 109 × 140 mm, for devices up to 105 × 105 mm</p>
+      <p class="size" data-of="micro">228 × 184 × 160 mm, for devices up to 180 × 180 mm</p>
+      <p class="size" data-of="mini" hidden>253 × 209 × 200 mm, for devices up to 205 × 205 mm</p>
+      <p class="size" data-of="ten" hidden>255 × 209 × 228 mm, 4 units for 10 inch panels</p>
+      <fieldset id="parts" class="tools"><legend class="sr">Micro rack</legend>
+        <div class="slide"><div><label for="wall">Side walls</label><span id="wall-deg">0°</span></div><input id="wall" type="range" min="0" max="120" value="0"></div>
+        <div class="checks">
+          <label><input type="checkbox" data-layer="upper upper_plate">Top</label>
+          <label><input type="checkbox" data-layer="rails">Rails</label>
+          <label><input type="checkbox" data-layer="wall_left">Left wall</label>
+          <label><input type="checkbox" data-layer="wall_right">Right wall</label>
+          <label><input type="checkbox" data-layer="lower lower_plate">Base</label>
+          <label><input type="checkbox" data-layer="feet">Feet</label>
+        </div>
+        <div class="btns"><button id="apart">Take apart or put together</button></div>
+      </fieldset>
+      <div class="btns"><button data-zoom="1.4" aria-label="Zoom in">Closer</button><button data-zoom=".72" aria-label="Zoom out">Further</button></div>
+      <div hidden><input type="checkbox" data-layer="nano"><input type="checkbox" data-layer="mini"><input type="checkbox" data-layer="ten"></div>
+    </div>
+  </section>
+</div>
+
+<div class="paper" id="record">
+  <section class="wrap two">
+    <div><h2>How close is it?</h2>
+      <p class="lead">Each part is measured against the original STL file: the volume the two share, divided by the volume they cover together. 1 is a perfect copy.</p>
+      <p>The nano base plate leaves out five 1 mm deep pits of the original. The small snap ridges have flat ends.</p></div>
+    <div class="scroll" style="margin-top:0" tabindex="0" role="region" aria-label="Match of each part with the original"><table>
+      <thead><tr><th>Printed part</th><th class="n">Nano</th><th class="n">Micro</th><th class="n">Mini</th></tr></thead>
+      <tbody>
+        <tr><th>Y bar, left</th><td class="n">0.9985</td><td class="n">0.9984</td><td class="n">0.9983</td></tr>
+        <tr><th>Y bar, right</th><td class="n">0.9987</td><td class="n">0.9984</td><td class="n">0.9985</td></tr>
+        <tr><th>X bar</th><td class="n">0.9999</td><td class="n">0.9999</td><td class="n">0.9999</td></tr>
+        <tr><th>Main rail</th><td class="n">0.9997</td><td class="n">0.9997</td><td class="n">0.9996</td></tr>
+        <tr><th>Side wall, left</th><td class="n">0.9991</td><td class="n">0.9980</td><td class="n">0.9991</td></tr>
+        <tr><th>Side wall, right</th><td class="n">0.9987</td><td class="n">0.9988</td><td class="n">0.9988</td></tr>
+        <tr><th>Base plate</th><td class="n">0.9958</td><td class="n">1.0000</td><td class="n">1.0000</td></tr>
+        <tr><th>Feet</th><td class="n">0.9996</td><td class="n">0.9997</td><td class="n">0.9997</td></tr>
+        <tr><th>Joiner, to stack racks</th><td class="n">0.9993</td><td class="n">0.9993</td><td class="n">0.9993</td></tr>
+        <tr><th>Single foot</th><td class="n">0.9995</td><td class="n">0.9995</td><td class="n">0.9995</td></tr>
+        <tr><th>Hinge and magnet seats</th><td class="n">1.0000</td><td class="n">1.0000</td><td class="n">1.0000</td></tr>
+      </tbody></table></div>
+  </section>
+
+  <section class="wrap two">
+    <div><h2>What to buy</h2>
+      <p class="lead">For one rack, besides the prints. The <a href="https://github.com/jazwa/rackstack">original project</a> has print settings and assembly steps.</p>
+      <h3 style="margin-top:2.4rem">What is not here</h3>
+      <ul class="list"><li>Trays, patch panels, the closed box and the device list of the original.</li><li>Screws, nuts, pins and magnets are in the parts list, not in the 3D model.</li></ul></div>
+    <div class="scroll" style="margin-top:0" tabindex="0" role="region" aria-label="Parts to buy"><table>
+      <thead><tr><th>Part</th><th class="n">Quantity</th></tr></thead>
+      <tbody>
+        <tr><th>Countersunk screw M3 × 16</th><td class="n">16</td></tr>
+        <tr><th>Countersunk screw M3 × 12</th><td class="n">12</td></tr>
+        <tr><th>Hexagon nut M3</th><td class="n">28</td></tr>
+        <tr><th>Steel dowel pin 3 × 10 mm</th><td class="n">4</td></tr>
+        <tr><th>Disc magnet 6 × 2 mm</th><td class="n">8</td></tr>
+      </tbody></table></div>
+  </section>
+
+  <section class="wrap two">
+    <div><h2>It is all code</h2>
+      <p class="lead">Type the size of your largest device and the number of holes. The print clearances have the same names as in the original.</p></div>
+    <div>
+<pre style="margin-top:0" tabindex="0"><code><b>from</b> cadbuildr.foundation <b>import</b> show
+<b>from</b> rackstack <b>import</b> MICRO, Fits, Rack, RackFrame, ten_inch
+
+show(RackFrame(MICRO))
+show(RackFrame(MICRO, walls=(110, 0)))   <i># left wall open</i>
+show(RackFrame(ten_inch(units=4)))
+
+<i># your own size, with more play between the parts</i>
+mine = Rack(width=190, depth=150, holes=20, fits=Fits(xy=0.3))
+show(RackFrame(mine))</code></pre></div>
+  </section>
+
+  <div class="end"><section class="wrap">
+    <h2>Designed by Zhao Wang</h2>
+    <p class="lead">Rackstack is the work of Zhao Wang (jazwa), who shares <a href="https://github.com/jazwa/rackstack">the original OpenSCAD files</a> under the MIT licence. This is an independent remake of its frame, under the same licence.</p>
+    <div class="btns"><a class="btn main" href="https://hub.cadbuildr.com/projects/cadbuildr/rackstack">Open on CADbuildr Hub</a><a class="btn" href="https://github.com/cadbuildr/rackstack-cad">Code on GitHub</a><a class="btn" href="#explore">Back to the rack</a></div>
+    <footer class="foot"><span>Built with CADbuildr. Not made or endorsed by the author of rackstack.</span><a href="https://cadbuildr.com">cadbuildr.com</a></footer>
+  </section></div>
+</div>
+</main>
+
+<script id="model" type="application/json">{"layers":{"lower":{"src":"assets/models/lower.glb"},"lower_plate":{"src":"assets/models/lower_plate.glb"},"feet":{"src":"assets/models/feet.glb"},"rails":{"src":"assets/models/rails.glb"},"wall_left":{"src":"assets/models/wall_left.glb"},"wall_right":{"src":"assets/models/wall_right.glb"},"upper":{"src":"assets/models/upper.glb"},"upper_plate":{"src":"assets/models/upper_plate.glb"},"nano":{"src":"assets/models/nano.glb"},"mini":{"src":"assets/models/mini.glb"},"ten":{"src":"assets/models/ten.glb"}},"materials":{"#e8a020":{"color":"#f0a81e","roughness":0.6},"#2b2d30":{"color":"#33363a","roughness":0.6},"#3f7f9f":{"color":"#2f7698","roughness":0.65},"#d9d5ca":{"color":"#ece7da","roughness":0.7},"#2b2d2f":{"color":"#33363a","roughness":0.6}},"ground":{"z":-1.85,"r":44,"color":"#0f262f"},"mid":[0,0,8],"reach":60,"shadowReach":44,"sun":[-42,46],"exposure":1.05,"fov":26}</script>
+<script type="module" src="assets/landmark.js"></script>
+<script type="module" src="assets/rack.js"></script>
+</body>
+</html>

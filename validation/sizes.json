@@ -1,0 +1,314 @@
+{
+ "y-bar-left-mini": {
+  "size": [
+   29.99,
+   208.99,
+   25.0
+  ],
+  "volume": 39935.7
+ },
+ "y-bar-right-mini": {
+  "size": [
+   29.99,
+   208.99,
+   25.0
+  ],
+  "volume": 39935.7
+ },
+ "x-bar-mini": {
+  "size": [
+   32.0,
+   201.8,
+   15.0
+  ],
+  "volume": 29125.1
+ },
+ "main-rail-mini": {
+  "size": [
+   176.0,
+   27.0,
+   12.0
+  ],
+  "volume": 21649.7
+ },
+ "side-wall-left-mini": {
+  "size": [
+   11.79,
+   208.28,
+   168.4
+  ],
+  "volume": 79580.9
+ },
+ "side-wall-right-mini": {
+  "size": [
+   11.79,
+   208.28,
+   168.4
+  ],
+  "volume": 79580.9
+ },
+ "xy-plate-mini": {
+  "size": [
+   221.0,
+   143.0,
+   5.0
+  ],
+  "volume": 79300.3
+ },
+ "rack-feet-mini": {
+  "size": [
+   253.0,
+   34.05,
+   15.02
+  ],
+  "volume": 19100.7
+ },
+ "rack-joiner-mini": {
+  "size": [
+   9.8,
+   9.8,
+   20.5
+  ],
+  "volume": 1192.2
+ },
+ "stack-connector-mini": {
+  "size": [
+   9.8,
+   9.8,
+   12.0
+  ],
+  "volume": 764.2
+ },
+ "hinge-module-mini": {
+  "size": [
+   7.0,
+   20.0,
+   3.5
+  ],
+  "volume": 376.5
+ },
+ "magnet-module-left-mini": {
+  "size": [
+   7.0,
+   20.0,
+   13.0
+  ],
+  "volume": 699.2
+ },
+ "magnet-module-right-mini": {
+  "size": [
+   7.0,
+   20.0,
+   13.0
+  ],
+  "volume": 699.2
+ },
+ "y-bar-left-micro": {
+  "size": [
+   29.99,
+   183.99,
+   25.0
+  ],
+  "volume": 37216.1
+ },
+ "y-bar-right-micro": {
+  "size": [
+   29.99,
+   183.99,
+   25.0
+  ],
+  "volume": 37216.1
+ },
+ "x-bar-micro": {
+  "size": [
+   32.0,
+   176.8,
+   15.0
+  ],
+  "volume": 25938.5
+ },
+ "main-rail-micro": {
+  "size": [
+   136.0,
+   27.0,
+   12.0
+  ],
+  "volume": 17243.5
+ },
+ "side-wall-left-micro": {
+  "size": [
+   11.79,
+   183.28,
+   128.4
+  ],
+  "volume": 58030.7
+ },
+ "side-wall-right-micro": {
+  "size": [
+   11.79,
+   183.28,
+   128.4
+  ],
+  "volume": 58030.7
+ },
+ "xy-plate-micro": {
+  "size": [
+   196.0,
+   118.0,
+   5.0
+  ],
+  "volume": 57925.3
+ },
+ "rack-feet-micro": {
+  "size": [
+   228.0,
+   34.05,
+   15.02
+  ],
+  "volume": 17419.7
+ },
+ "rack-joiner-micro": {
+  "size": [
+   9.8,
+   9.8,
+   20.5
+  ],
+  "volume": 1192.2
+ },
+ "stack-connector-micro": {
+  "size": [
+   9.8,
+   9.8,
+   12.0
+  ],
+  "volume": 764.2
+ },
+ "hinge-module-micro": {
+  "size": [
+   7.0,
+   20.0,
+   3.5
+  ],
+  "volume": 376.5
+ },
+ "magnet-module-left-micro": {
+  "size": [
+   7.0,
+   20.0,
+   13.0
+  ],
+  "volume": 699.2
+ },
+ "magnet-module-right-micro": {
+  "size": [
+   7.0,
+   20.0,
+   13.0
+  ],
+  "volume": 699.2
+ },
+ "y-bar-left-nano": {
+  "size": [
+   29.99,
+   108.99,
+   25.0
+  ],
+  "volume": 29057.1
+ },
+ "y-bar-right-nano": {
+  "size": [
+   29.99,
+   108.99,
+   25.0
+  ],
+  "volume": 29057.1
+ },
+ "x-bar-nano": {
+  "size": [
+   32.0,
+   101.8,
+   15.0
+  ],
+  "volume": 16378.5
+ },
+ "main-rail-nano": {
+  "size": [
+   116.0,
+   27.0,
+   12.0
+  ],
+  "volume": 15040.5
+ },
+ "side-wall-left-nano": {
+  "size": [
+   11.79,
+   108.28,
+   108.4
+  ],
+  "volume": 35457.0
+ },
+ "side-wall-right-nano": {
+  "size": [
+   11.79,
+   108.28,
+   108.4
+  ],
+  "volume": 35457.0
+ },
+ "xy-plate-nano": {
+  "size": [
+   121.0,
+   43.0,
+   5.0
+  ],
+  "volume": 14865.8
+ },
+ "rack-feet-nano": {
+  "size": [
+   153.0,
+   34.05,
+   15.02
+  ],
+  "volume": 12376.7
+ },
+ "rack-joiner-nano": {
+  "size": [
+   9.8,
+   9.8,
+   20.5
+  ],
+  "volume": 1192.2
+ },
+ "stack-connector-nano": {
+  "size": [
+   9.8,
+   9.8,
+   12.0
+  ],
+  "volume": 764.2
+ },
+ "hinge-module-nano": {
+  "size": [
+   7.0,
+   20.0,
+   3.5
+  ],
+  "volume": 376.5
+ },
+ "magnet-module-left-nano": {
+  "size": [
+   7.0,
+   20.0,
+   13.0
+  ],
+  "volume": 699.2
+ },
+ "magnet-module-right-nano": {
+  "size": [
+   7.0,
+   20.0,
+   13.0
+  ],
+  "volume": 699.2
+ }
+}

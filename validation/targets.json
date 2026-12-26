@@ -1,0 +1,377 @@
+{
+ "id": "rackstack",
+ "parts": [
+  {
+   "slug": "y-bar-left-mini",
+   "part": "validation.parts:y_bar",
+   "kind": "printed",
+   "ref": "stl/mini/rack/yBarLeft_P.stl",
+   "args": {
+    "rack": "mini",
+    "side": "left"
+   }
+  },
+  {
+   "slug": "y-bar-right-mini",
+   "part": "validation.parts:y_bar",
+   "kind": "printed",
+   "ref": "stl/mini/rack/yBarRight_P.stl",
+   "args": {
+    "rack": "mini",
+    "side": "right"
+   }
+  },
+  {
+   "slug": "x-bar-mini",
+   "part": "validation.parts:x_bar",
+   "kind": "printed",
+   "ref": "stl/mini/rack/xBar_P.stl",
+   "args": {
+    "rack": "mini"
+   }
+  },
+  {
+   "slug": "main-rail-mini",
+   "part": "validation.parts:main_rail",
+   "kind": "printed",
+   "ref": "stl/mini/rack/mainRail_P.stl",
+   "args": {
+    "rack": "mini"
+   }
+  },
+  {
+   "slug": "side-wall-left-mini",
+   "part": "validation.parts:side_wall",
+   "kind": "printed",
+   "ref": "stl/mini/rack/sideWallLeft_P.stl",
+   "args": {
+    "rack": "mini",
+    "side": "left"
+   }
+  },
+  {
+   "slug": "side-wall-right-mini",
+   "part": "validation.parts:side_wall",
+   "kind": "printed",
+   "ref": "stl/mini/rack/sideWallRight_P.stl",
+   "args": {
+    "rack": "mini",
+    "side": "right"
+   }
+  },
+  {
+   "slug": "xy-plate-mini",
+   "part": "validation.parts:xy_plate",
+   "kind": "printed",
+   "ref": "stl/mini/rack/xyPlate_P.stl",
+   "args": {
+    "rack": "mini"
+   }
+  },
+  {
+   "slug": "rack-feet-mini",
+   "part": "validation.parts:rack_feet",
+   "kind": "printed",
+   "ref": "stl/mini/rack/rackFeet_P.stl",
+   "args": {
+    "rack": "mini",
+    "as_printed": true
+   }
+  },
+  {
+   "slug": "rack-joiner-mini",
+   "part": "validation.parts:rack_joiner",
+   "kind": "printed",
+   "ref": "stl/mini/rack/rackJoiner_P.stl",
+   "args": {
+    "rack": "mini"
+   }
+  },
+  {
+   "slug": "stack-connector-mini",
+   "part": "validation.parts:stack_connector",
+   "kind": "printed",
+   "ref": "stl/mini/rack/stackConnectorBottom_P.stl",
+   "args": {
+    "rack": "mini"
+   }
+  },
+  {
+   "slug": "hinge-module-mini",
+   "part": "validation.parts:hinge_module",
+   "kind": "printed",
+   "ref": "stl/mini/rack/hingeModule.stl",
+   "args": {
+    "rack": "mini"
+   }
+  },
+  {
+   "slug": "magnet-module-left-mini",
+   "part": "validation.parts:magnet_module",
+   "kind": "printed",
+   "ref": "stl/mini/rack/magnetModuleLeft_P.stl",
+   "args": {
+    "rack": "mini",
+    "side": "left"
+   }
+  },
+  {
+   "slug": "magnet-module-right-mini",
+   "part": "validation.parts:magnet_module",
+   "kind": "printed",
+   "ref": "stl/mini/rack/magnetModuleRight_P.stl",
+   "args": {
+    "rack": "mini",
+    "side": "right"
+   }
+  },
+  {
+   "slug": "y-bar-left-micro",
+   "part": "validation.parts:y_bar",
+   "kind": "printed",
+   "ref": "stl/micro/rack/yBarLeft_P.stl",
+   "args": {
+    "rack": "micro",
+    "side": "left"
+   }
+  },
+  {
+   "slug": "y-bar-right-micro",
+   "part": "validation.parts:y_bar",
+   "kind": "printed",
+   "ref": "stl/micro/rack/yBarRight_P.stl",
+   "args": {
+    "rack": "micro",
+    "side": "right"
+   }
+  },
+  {
+   "slug": "x-bar-micro",
+   "part": "validation.parts:x_bar",
+   "kind": "printed",
+   "ref": "stl/micro/rack/xBar_P.stl",
+   "args": {
+    "rack": "micro"
+   }
+  },
+  {
+   "slug": "main-rail-micro",
+   "part": "validation.parts:main_rail",
+   "kind": "printed",
+   "ref": "stl/micro/rack/mainRail_P.stl",
+   "args": {
+    "rack": "micro"
+   }
+  },
+  {
+   "slug": "side-wall-left-micro",
+   "part": "validation.parts:side_wall",
+   "kind": "printed",
+   "ref": "stl/micro/rack/sideWallLeft_P.stl",
+   "args": {
+    "rack": "micro",
+    "side": "left"
+   }
+  },
+  {
+   "slug": "side-wall-right-micro",
+   "part": "validation.parts:side_wall",
+   "kind": "printed",
+   "ref": "stl/micro/rack/sideWallRight_P.stl",
+   "args": {
+    "rack": "micro",
+    "side": "right"
+   }
+  },
+  {
+   "slug": "xy-plate-micro",
+   "part": "validation.parts:xy_plate",
+   "kind": "printed",
+   "ref": "stl/micro/rack/xyPlate_P.stl",
+   "args": {
+    "rack": "micro"
+   }
+  },
+  {
+   "slug": "rack-feet-micro",
+   "part": "validation.parts:rack_feet",
+   "kind": "printed",
+   "ref": "stl/micro/rack/rackFeet_P.stl",
+   "args": {
+    "rack": "micro",
+    "as_printed": true
+   }
+  },
+  {
+   "slug": "rack-joiner-micro",
+   "part": "validation.parts:rack_joiner",
+   "kind": "printed",
+   "ref": "stl/micro/rack/rackJoiner_P.stl",
+   "args": {
+    "rack": "micro"
+   }
+  },
+  {
+   "slug": "stack-connector-micro",
+   "part": "validation.parts:stack_connector",
+   "kind": "printed",
+   "ref": "stl/micro/rack/stackConnectorBottom_P.stl",
+   "args": {
+    "rack": "micro"
+   }
+  },
+  {
+   "slug": "hinge-module-micro",
+   "part": "validation.parts:hinge_module",
+   "kind": "printed",
+   "ref": "stl/micro/rack/hingeModule.stl",
+   "args": {
+    "rack": "micro"
+   }
+  },
+  {
+   "slug": "magnet-module-left-micro",
+   "part": "validation.parts:magnet_module",
+   "kind": "printed",
+   "ref": "stl/micro/rack/magnetModuleLeft_P.stl",
+   "args": {
+    "rack": "micro",
+    "side": "left"
+   }
+  },
+  {
+   "slug": "magnet-module-right-micro",
+   "part": "validation.parts:magnet_module",
+   "kind": "printed",
+   "ref": "stl/micro/rack/magnetModuleRight_P.stl",
+   "args": {
+    "rack": "micro",
+    "side": "right"
+   }
+  },
+  {
+   "slug": "y-bar-left-nano",
+   "part": "validation.parts:y_bar",
+   "kind": "printed",
+   "ref": "stl/nano/rack/yBarLeft_P.stl",
+   "args": {
+    "rack": "nano",
+    "side": "left"
+   }
+  },
+  {
+   "slug": "y-bar-right-nano",
+   "part": "validation.parts:y_bar",
+   "kind": "printed",
+   "ref": "stl/nano/rack/yBarRight_P.stl",
+   "args": {
+    "rack": "nano",
+    "side": "right"
+   }
+  },
+  {
+   "slug": "x-bar-nano",
+   "part": "validation.parts:x_bar",
+   "kind": "printed",
+   "ref": "stl/nano/rack/xBar_P.stl",
+   "args": {
+    "rack": "nano"
+   }
+  },
+  {
+   "slug": "main-rail-nano",
+   "part": "validation.parts:main_rail",
+   "kind": "printed",
+   "ref": "stl/nano/rack/mainRail_P.stl",
+   "args": {
+    "rack": "nano"
+   }
+  },
+  {
+   "slug": "side-wall-left-nano",
+   "part": "validation.parts:side_wall",
+   "kind": "printed",
+   "ref": "stl/nano/rack/sideWallLeft_P.stl",
+   "args": {
+    "rack": "nano",
+    "side": "left"
+   }
+  },
+  {
+   "slug": "side-wall-right-nano",
+   "part": "validation.parts:side_wall",
+   "kind": "printed",
+   "ref": "stl/nano/rack/sideWallRight_P.stl",
+   "args": {
+    "rack": "nano",
+    "side": "right"
+   }
+  },
+  {
+   "slug": "xy-plate-nano",
+   "part": "validation.parts:xy_plate",
+   "kind": "printed",
+   "ref": "stl/nano/rack/xyPlate_P.stl",
+   "args": {
+    "rack": "nano"
+   }
+  },
+  {
+   "slug": "rack-feet-nano",
+   "part": "validation.parts:rack_feet",
+   "kind": "printed",
+   "ref": "stl/nano/rack/rackFeet_P.stl",
+   "args": {
+    "rack": "nano",
+    "as_printed": true
+   }
+  },
+  {
+   "slug": "rack-joiner-nano",
+   "part": "validation.parts:rack_joiner",
+   "kind": "printed",
+   "ref": "stl/nano/rack/rackJoiner_P.stl",
+   "args": {
+    "rack": "nano"
+   }
+  },
+  {
+   "slug": "stack-connector-nano",
+   "part": "validation.parts:stack_connector",
+   "kind": "printed",
+   "ref": "stl/nano/rack/stackConnectorBottom_P.stl",
+   "args": {
+    "rack": "nano"
+   }
+  },
+  {
+   "slug": "hinge-module-nano",
+   "part": "validation.parts:hinge_module",
+   "kind": "printed",
+   "ref": "stl/nano/rack/hingeModule.stl",
+   "args": {
+    "rack": "nano"
+   }
+  },
+  {
+   "slug": "magnet-module-left-nano",
+   "part": "validation.parts:magnet_module",
+   "kind": "printed",
+   "ref": "stl/nano/rack/magnetModuleLeft_P.stl",
+   "args": {
+    "rack": "nano",
+    "side": "left"
+   }
+  },
+  {
+   "slug": "magnet-module-right-nano",
+   "part": "validation.parts:magnet_module",
+   "kind": "printed",
+   "ref": "stl/nano/rack/magnetModuleRight_P.stl",
+   "args": {
+    "rack": "nano",
+    "side": "right"
+   }
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+# Hub page of the project: the hardware-project template.
+models:
+  rack: { title: Micro rack, file: views/rack.py, description: "Assembled, both side walls shut" }
+  walls_open: { title: Wall open, file: views/walls_open.py, description: "The left wall turned on its hinge" }
+  nano: { title: Nano, file: views/nano.py, description: "For devices up to 105 x 105 mm" }
+  mini: { title: Mini, file: views/mini.py, description: "For devices up to 205 x 205 mm" }
+  ten_inch: { title: 10 inch, file: views/ten_inch.py, description: "EIA-310 rails, 4 units, no side walls" }
+
+guidance: |
+  rackstack/profile.py holds the rack profile, the print clearances and every
+  size two parts share. Change it first; all parts and the assembly in
+  rackstack/frame.py follow. validation/targets.json lists the parts compared
+  with the original files.

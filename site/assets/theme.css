@@ -1,0 +1,13 @@
+@font-face { font-family: 'Red Hat Display'; src: url(fonts/red-hat-display-latin-wght-normal.woff2) format('woff2'); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: 'Red Hat Text'; src: url(fonts/red-hat-text-latin-wght-normal.woff2) format('woff2'); font-weight: 300 700; font-display: swap; }
+:root {
+  --display: 'Red Hat Display', system-ui, sans-serif; --display-weight: 850; --text: 'Red Hat Text', system-ui, sans-serif; --h-track: -.035em; --h2: clamp(2.3rem, 4.3vw, 4rem);
+  --accent: #d98e0b; --accent-deep: #1f5f7d; --paper: #eef1f0; --on-paper: #14232b; --code-bg: #14232b; --code-ink: #dfe9ec; --code-hi: #f5b83d; --round: 10px;
+}
+.first h1 { font-size: clamp(3.4rem, 8.4vw, 8rem); line-height: .86; margin-bottom: 1.3rem; }
+.first .say p { font-size: 1.1875rem; max-width: 27rem; }
+.sizes { display: grid; grid-template-columns: repeat(4, 1fr); gap: .35rem; margin-top: .9rem; }
+.sizes button { padding: .55rem .2rem; } .sizes button[aria-pressed=true] { background: var(--accent-deep); border-color: var(--accent-deep); color: #fff; }
+.play .size { margin: .8rem 0 0; font-size: .9375rem; } .play fieldset.tools { border: 0; padding: 0; margin: 0; } .play fieldset:disabled { display: none; }
+.play .checks { grid-template-columns: 1fr 1fr; margin-top: .9rem; }
+@media (max-width: 860px) { .first h1 { font-size: clamp(3rem, 17vw, 4.6rem); } .first .say p { font-size: 1rem; } .first .say { margin-block: 65vh 0; } }

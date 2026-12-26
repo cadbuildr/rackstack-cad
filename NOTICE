@@ -1,0 +1,13 @@
+Rackstack (CADbuildr edition)
+Copyright 2026 CADbuildr
+
+An independent remake, as parametric Python CAD, of the frame of rackstack, the
+modular printable mini rack: https://github.com/jazwa/rackstack
+commit 8e296e935aad89a6d1a5023da79becc634c10c2d.
+
+rackstack is Copyright (c) 2023 Zhao Wang (jazwa), MIT licence. Dimensions and
+print clearances are read from its OpenSCAD source; the results are compared
+with its published STL files. No CAD file of the original is bundled.
+
+This remake is not made or endorsed by the author of rackstack.
+Licensed under the MIT licence; see LICENSE.
