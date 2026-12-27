@@ -25,27 +25,27 @@
 
 <main>
 <div class="story">
-  <section class="first" data-view='{"show":["lower","lower_plate","feet","rails","wall_left","wall_right","upper","upper_plate"],"az":-32,"el":16,"at":[0,0,7],"span":29,"wide":46,"ground":0.35,"sky":["#cfe3e6","#8fb7c2"],"ink":["#0f262f"]}'>
+  <section class="first" data-view='{"show":["lower","lower_plate","feet","rails","wall_left","wall_right","upper","upper_plate","screws_bottom","screws_low","screws_high","screws_top"],"az":-32,"el":16,"at":[0,0,7],"span":29,"wide":46,"ground":0.35,"sky":["#cfe3e6","#8fb7c2"],"ink":["#0f262f"]}'>
     <div class="say">
       <h1>Rackstack</h1>
       <p>A mini rack for home labs that you print yourself. Here its frame is written as Python code. Scroll to open it. Drag to turn it.</p>
     </div>
   </section>
-  <section data-view='{"show":["lower","lower_plate","feet","rails","wall_left","wall_right","upper","upper_plate"],"wall":108,"right":0,"az":-38,"el":20,"at":[-7,0,7],"span":34,"wide":64,"ground":0.35,"sky":["#f6e7c8","#e3b868"],"ink":["#2d2005"]}'>
+  <section data-view='{"show":["lower","lower_plate","feet","rails","wall_left","wall_right","upper","upper_plate","screws_bottom","screws_low","screws_high","screws_top"],"wall":108,"right":0,"az":-38,"el":20,"at":[-9.5,0,7],"span":34,"wide":64,"ground":0.35,"sky":["#f6e7c8","#e3b868"],"ink":["#2d2005"]}'>
     <div class="say">
       <h2>The walls swing open</h2>
       <p>Each side wall turns on two steel pins at the back and is held shut by magnets at the front. No tools, so you can reach the cables.</p>
       <dl class="facts"><div><dt>steel pins in the hinges</dt><dd class="fig">4</dd></div><div><dt>small magnets</dt><dd class="fig">8</dd></div></dl>
     </div>
   </section>
-  <section data-view='{"show":["lower","lower_plate","feet","rails","wall_left","wall_right","upper","upper_plate"],"apart":1,"az":-28,"el":13,"at":[0,0,13.5],"span":46,"wide":60,"ground":0.12,"sky":["#dfe9e4","#a4c4b4"],"ink":["#12291f"]}'>
+  <section data-view='{"show":["lower","lower_plate","feet","rails","wall_left","wall_right","upper","upper_plate","screws_bottom","screws_low","screws_high","screws_top"],"apart":1,"az":-28,"el":13,"at":[0,0,13.5],"span":46,"wide":60,"ground":0.12,"sky":["#dfe9e4","#a4c4b4"],"ink":["#12291f"]}'>
     <div class="say">
       <h2>Eight prints, eighteen pieces</h2>
-      <p>Turn the lower bars over and they are the upper bars. One rail fits all four corners. The X bars slide into dovetails, and screws hold the joints.</p>
+      <p>Turn the lower bars over and they are the upper bars. One rail fits all four corners. The X bars slide into dovetails. Each screw pulls on a nut that slides into the plastic.</p>
       <dl class="facts"><div><dt>screws and nuts, all M3</dt><dd class="fig">28 + 28</dd></div><div><dt>printed pieces</dt><dd class="fig">18</dd></div></dl>
     </div>
   </section>
-  <section data-view='{"show":["nano","mini","lower","lower_plate","feet","rails","wall_left","wall_right","upper","upper_plate"],"row":true,"az":-24,"el":17,"at":[2,0,7],"span":30,"wide":98,"ground":0.3,"sky":["#e9e4ef","#b9aed0"],"ink":["#211838"]}'>
+  <section data-view='{"show":["nano","mini","lower","lower_plate","feet","rails","wall_left","wall_right","upper","upper_plate","screws_bottom","screws_low","screws_high","screws_top"],"row":true,"az":-24,"el":17,"at":[2,0,7],"span":30,"wide":98,"ground":0.3,"sky":["#e9e4ef","#b9aed0"],"ink":["#211838"]}'>
     <div class="say">
       <h2>One profile, three sizes</h2>
       <p>All parts read the same few numbers: width, depth and how many holes. Change one and the bars, rails, walls, plates and feet follow.</p>
@@ -61,7 +61,7 @@
       <dl class="facts"><div><dt>mm between the holes, side to side</dt><dd class="fig">236.5</dd></div><div><dt>rack units high</dt><dd class="fig">4</dd></div></dl>
     </div>
   </section>
-  <section id="explore" class="play" data-view='{"free":true,"show":["lower","lower_plate","feet","rails","wall_left","wall_right","upper","upper_plate"],"az":-32,"el":18,"at":[0,0,7.5],"span":33,"wide":46,"ground":0.35,"sky":["#cfe3e6","#8fb7c2"],"ink":["#0f262f"]}'>
+  <section id="explore" class="play" data-view='{"free":true,"show":["lower","lower_plate","feet","rails","wall_left","wall_right","upper","upper_plate","screws_bottom","screws_low","screws_high","screws_top"],"az":-32,"el":18,"at":[0,0,7.5],"span":33,"wide":46,"ground":0.35,"sky":["#cfe3e6","#8fb7c2"],"ink":["#0f262f"]}'>
     <div class="sheet">
       <h2>Your turn</h2>
       <p class="hint">Pick a size. Drag to turn the rack.</p>
@@ -79,6 +79,7 @@
           <label><input type="checkbox" data-layer="wall_right">Right wall</label>
           <label><input type="checkbox" data-layer="lower lower_plate">Base</label>
           <label><input type="checkbox" data-layer="feet">Feet</label>
+          <label><input type="checkbox" data-layer="screws_bottom screws_low screws_high screws_top">Screws</label>
         </div>
         <div class="btns"><button id="apart">Take apart or put together</button></div>
       </fieldset>
@@ -109,9 +110,10 @@
 
   <section class="wrap two">
     <div><h2>What to buy</h2>
-      <p class="lead">For one rack, besides the prints. The <a href="https://github.com/jazwa/rackstack">original project</a> has print settings and assembly steps.</p>
+      <p class="lead">For one nano, micro or mini rack, besides the prints. All of it is in the 3D model. The <a href="https://github.com/jazwa/rackstack">original project</a> has print settings and assembly steps.</p>
+      <p>The 10 inch rack has no feet, pins or magnets. It takes 16 M3 × 16 screws, 8 M3 × 12, 24 M3 nuts, and 16 M4 nuts in the front rails for your panels.</p>
       <h3 style="margin-top:2.4rem">What is not here</h3>
-      <ul class="list"><li>Trays, patch panels, the closed box and the device list of the original.</li><li>Screws, nuts, pins and magnets are in the parts list, not in the 3D model.</li></ul></div>
+      <ul class="list"><li>Trays, patch panels, the closed box and the device list of the original.</li></ul></div>
     <div class="scroll" style="margin-top:0" tabindex="0" role="region" aria-label="Parts to buy"><table>
       <thead><tr><th>Part</th><th class="n">Quantity</th></tr></thead>
       <tbody>
@@ -148,7 +150,7 @@ show(RackFrame(mine))</code></pre></div>
 </div>
 </main>
 
-<script id="model" type="application/json">{"layers":{"lower":{"src":"assets/models/lower.glb"},"lower_plate":{"src":"assets/models/lower_plate.glb"},"feet":{"src":"assets/models/feet.glb"},"rails":{"src":"assets/models/rails.glb"},"wall_left":{"src":"assets/models/wall_left.glb"},"wall_right":{"src":"assets/models/wall_right.glb"},"upper":{"src":"assets/models/upper.glb"},"upper_plate":{"src":"assets/models/upper_plate.glb"},"nano":{"src":"assets/models/nano.glb"},"mini":{"src":"assets/models/mini.glb"},"ten":{"src":"assets/models/ten.glb"}},"materials":{"#e8a020":{"color":"#f0a81e","roughness":0.6},"#2b2d30":{"color":"#33363a","roughness":0.6},"#3f7f9f":{"color":"#2f7698","roughness":0.65},"#d9d5ca":{"color":"#ece7da","roughness":0.7},"#2b2d2f":{"color":"#33363a","roughness":0.6}},"ground":{"z":-1.85,"r":44,"color":"#0f262f"},"mid":[0,0,8],"reach":60,"shadowReach":44,"sun":[-42,46],"exposure":1.05,"fov":26}</script>
+<script id="model" type="application/json">{"layers":{"lower":{"src":"assets/models/lower.glb"},"lower_plate":{"src":"assets/models/lower_plate.glb"},"feet":{"src":"assets/models/feet.glb"},"rails":{"src":"assets/models/rails.glb"},"wall_left":{"src":"assets/models/wall_left.glb"},"wall_right":{"src":"assets/models/wall_right.glb"},"upper":{"src":"assets/models/upper.glb"},"upper_plate":{"src":"assets/models/upper_plate.glb"},"screws_bottom":{"src":"assets/models/screws_bottom.glb"},"screws_low":{"src":"assets/models/screws_low.glb"},"screws_high":{"src":"assets/models/screws_high.glb"},"screws_top":{"src":"assets/models/screws_top.glb"},"nano":{"src":"assets/models/nano.glb"},"mini":{"src":"assets/models/mini.glb"},"ten":{"src":"assets/models/ten.glb"}},"materials":{"#a4a9ae":{"color":"#c3c8cd","roughness":0.35,"metalness":0.6},"#e8a020":{"color":"#f0a81e","roughness":0.6},"#2b2d30":{"color":"#33363a","roughness":0.6},"#3f7f9f":{"color":"#2f7698","roughness":0.65},"#d9d5ca":{"color":"#ece7da","roughness":0.7},"#2b2d2f":{"color":"#33363a","roughness":0.6}},"ground":{"z":-1.85,"r":44,"color":"#0f262f"},"mid":[0,0,8],"reach":60,"shadowReach":44,"sun":[-42,46],"exposure":1.05,"fov":26}</script>
 <script type="module" src="assets/landmark.js"></script>
 <script type="module" src="assets/rack.js"></script>
 </body>

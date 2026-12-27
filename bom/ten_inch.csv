@@ -1,0 +1,10 @@
+find_number,part_number,description,quantity,unit,make,material,notes
+1,RS-101,"Y bar, left",2,ea,make,printed plastic,"YBar(rack, ""left"")"
+2,RS-102,"Y bar, right",2,ea,make,printed plastic,"YBar(rack, ""right"")"
+3,RS-103,X bar,4,ea,make,printed plastic,XBar(rack)
+4,RS-104,Main rail,4,ea,make,printed plastic,MainRail(rack)
+5,RS-105,Base plate,2,ea,make,printed plastic,XYPlate(rack)
+6,DIN 7991 M3x16,Countersunk socket screw,16,ea,buy,steel,bars and main rails; cadbuildr.stdlib CountersunkSocketScrew
+7,DIN 7991 M3x12,Countersunk socket screw,8,ea,buy,steel,base plates and feet; cadbuildr.stdlib CountersunkSocketScrew
+8,ISO 4032 M3,Hexagon nut,24,ea,buy,steel,"one for each M3 screw, 2.4 mm thick or less; cadbuildr.stdlib ISO4032Nut"
+9,ISO 4032 M4,Hexagon nut,16,ea,buy,steel,"front panels, two in each unit of the front rails, number chosen here; the screws come with the panel; cadbuildr.stdlib ISO4032Nut"

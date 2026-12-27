@@ -3,3 +3,6 @@ R01,One rack profile drives every part,"mini, micro and nano from the same class
 R03,Every printed part is one closed solid,39 of 39,test_printed_part,met
 R04,Frame without side walls,20 mm narrower,test_frame_without_side_walls,met
 R05,Rails for 10 inch panels,"236.525 mm between holes, EIA-310 heights",test_ten_inch_rack,met
+R06,Every fastener is in the assembly,"one nut for each screw, no free hole except those for equipment and stacking",test_fasteners,met
+R07,Parts lists are counted from the assembly,"nano, micro, mini and 10 inch",test_the_parts_list_counts_the_assembly,met
+R08,The side walls open with their pins and magnets in,0 to 120 degrees without clashes,test_the_walls_open_past_the_rails,met

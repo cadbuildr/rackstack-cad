@@ -11,7 +11,8 @@ license = { text = "MIT" }
 requires-python = ">=3.10"
 dependencies = [
     "cadbuildr-foundation>=0.4.2,<0.5.0",
-    "cadbuildr-stdlib>=0.6.2,<0.7",
+    "cadbuildr-stdlib>=0.6.5,<0.7",
+    "cadbuildr-fabrication>=0.2.4,<0.3",
     "numpy>=2.0",
 ]
 
@@ -33,7 +34,8 @@ dir = "site"
 # What the Hub page installs to run the 3D views.
 [tool.cadbuildr.dependencies]
 cadbuildr-foundation = ">=0.4.2,<0.5.0"
-cadbuildr-stdlib = ">=0.6.2"
+cadbuildr-stdlib = ">=0.6.5,<0.7"
+cadbuildr-fabrication = ">=0.2.4,<0.3"
 numpy = ">=2.0"
 
 [tool.pytest.ini_options]
@@ -47,3 +49,4 @@ url = "https://hub.cadbuildr.com/pypi/cadbuildr/simple/"
 
 [tool.uv.sources]
 cadbuildr-stdlib = { index = "cadbuildr-hub" }
+cadbuildr-fabrication = { index = "cadbuildr-hub" }

@@ -1,6 +1,7 @@
 """Rackstack, a printable mini rack, as parametric CAD."""
 
-from .frame import WALL_OPEN, RackFrame
+from .frame import RackFrame
+from .interfaces import WALL_OPEN
 from .main_rail import MainRail
 from .modules import HingeModule, MagnetModule
 from .profile import MICRO, MINI, NANO, SIZES, Fits, Rack, Screw, ten_inch

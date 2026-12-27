@@ -11,6 +11,7 @@ import math
 from cadbuildr.foundation import show
 
 from ._geom import FAR, Printed, rect
+from .interfaces import StackPlug
 from .profile import MICRO, Rack
 
 
@@ -50,12 +51,12 @@ class _Plugged(Printed):
         """A plug standing on ``base``, or hanging from it when ``sign`` is -1."""
         self.add(self.loft("z", *plug_rings(self.rack, self.size, 0.0, (x + self.off, self.off), 0.0, base, sign)))
 
-    def plug_nut(self, name, base, sign=1, x=0.0):
-        k, screw = self.rack, self.rack.frame_screw
-        corner_r, height = k.nut_pocket(screw)
+    def plug_nut(self, name, base, sign=1, x=0.0, right=False):
+        """The plug's nut slot. The screw comes from the rack's left side, or its ``right``."""
+        k, to_head = self.rack, 1.0 if right else -1.0
         at = (x, 0.0, base + sign * k.plug_screw_z)
-        self.cut(*self.nut_slot(at, (1, 0, 0), (0, 1, 0), corner_r, height, k.hole_r(screw), 10.0, 10.0))
-        self.site(name, (x, 0, base), (0, 0, sign), (1, 0, 0))
+        self.cut(*self.nut_slot(f"nut_{name}", self.size / 2, at, (to_head, 0, 0), (0, 1, 0), k.frame_screw, 10.0, 10.0))
+        self.site(name, (x, 0, base), (0, 0, sign), (-to_head, 0, 0), StackPlug(size=k.plug, height=k.plug_h))
 
 
 class RackJoiner(_Plugged):
@@ -112,7 +113,7 @@ class RackFeet(_Plugged):
             self.pad(self.PLUG_Z - 2.0, self.PLUG_Z + 1.0, x)
             self.plug(self.PLUG_Z, 1, x)
         for name, x in (("left", 0.0), ("right", dx)):
-            self.plug_nut(name, self.PLUG_Z, 1, x)
+            self.plug_nut(name, self.PLUG_Z, 1, x, right=name == "right")
         self.finish()
 
 

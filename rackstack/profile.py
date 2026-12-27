@@ -84,7 +84,8 @@ class Rack:
     end_wall = 8.0  # thickness of an X bar's ends
     edge = 3.0  # slots to the front face
     rail_inset = 2.0  # rail slot to the inner side face
-    dovetail_at = 14.0  # dovetail and frame screw, from the front face
+    dovetail_at = 14.0  # dovetail, from the front face
+    dovetail = (12.0, 15.0)  # width at its neck and its head
     frame_screw_at = (27.0, 8.0)
 
     # side wall and what it hangs on
@@ -93,7 +94,7 @@ class Rack:
     module_len = 20.0
     module_h = 3.0
     magnet_r = 3.0
-    magnet_h = 1.7
+    magnet_h = 2.0
     magnet_face = 2.0  # magnet face to the inner side of the module
     dowel_r = 1.5
     dowel_len = 10.0
@@ -147,6 +148,19 @@ class Rack:
     def total_h(self) -> float:
         """Without feet."""
         return self.rail_h + 2 * (self.bar_h - self.foot)
+
+    @property
+    def rail_foot(self) -> dict[str, float]:
+        """Section of a main rail's end and how deep it sinks into a Y bar."""
+        return dict(width=self.rail_width, depth=self.rail_front + self.rail_side_depth, sink=self.foot)
+
+    @property
+    def panel_holes(self) -> list[int]:
+        """Numbers of the rail holes that hold an M4 nut for a front panel: the
+        outer two of each EIA-310 unit. With even spacing the panel decides."""
+        if self.units is None:
+            return []
+        return [3 * u + i for u in range(self.units) for i in (1, 3)]
 
     @property
     def mount_span(self) -> float:

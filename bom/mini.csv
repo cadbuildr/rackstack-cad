@@ -1,0 +1,15 @@
+find_number,part_number,description,quantity,unit,make,material,notes
+1,RS-101,"Y bar, left",2,ea,make,printed plastic,"YBar(rack, ""left"")"
+2,RS-102,"Y bar, right",2,ea,make,printed plastic,"YBar(rack, ""right"")"
+3,RS-103,X bar,4,ea,make,printed plastic,XBar(rack)
+4,RS-104,Main rail,4,ea,make,printed plastic,MainRail(rack)
+5,RS-105,Base plate,2,ea,make,printed plastic,XYPlate(rack)
+6,RS-106,"Side wall, left",1,ea,make,printed plastic,"SideWall(rack, ""left"")"
+7,RS-107,"Side wall, right",1,ea,make,printed plastic,"SideWall(rack, ""right"")"
+8,RS-108,Foot bar,2,ea,make,printed plastic,RackFeet(rack)
+9,DIN 7991 M3x16,Countersunk socket screw,16,ea,buy,steel,bars and main rails; cadbuildr.stdlib CountersunkSocketScrew
+10,DIN 7991 M3x12,Countersunk socket screw,12,ea,buy,steel,base plates and feet; cadbuildr.stdlib CountersunkSocketScrew
+11,ISO 4032 M3,Hexagon nut,28,ea,buy,steel,"one for each M3 screw, 2.4 mm thick or less; cadbuildr.stdlib ISO4032Nut"
+12,ISO 8734 3x10,Dowel pin,4,ea,buy,steel,side wall hinges; cadbuildr.stdlib DowelPin
+13,,Disc magnet 6 x 2 mm,8,ea,buy,neodymium,"side wall catches, glued into 2.05 mm deep pockets; cadbuildr.fabrication Magnet"
+14,,Super glue,2,ml,buy,,magnets

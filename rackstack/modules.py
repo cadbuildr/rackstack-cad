@@ -11,6 +11,7 @@ from __future__ import annotations
 from cadbuildr.foundation import show
 
 from ._geom import Printed, rect
+from .hardware import magnet_seat, pin_bore
 from .profile import MICRO, Rack
 
 
@@ -27,7 +28,7 @@ class _SideModule(Printed):
 
     def screw_hole(self):
         k, screw = self.rack, self.rack.frame_screw
-        self.cut(self.countersink((*self.SCREW, self.h), (0, 0, 1), k.hole_r(screw), screw, 10.0, 0.6))
+        self.cut(self.countersink("screw", self.h, (*self.SCREW, self.h), (0, 0, 1), k.hole_r(screw), screw, 10.0, 0.6))
         self.site("bar", (*self.SCREW, 0.0), (0, 0, -1), (1, 0, 0))
 
 
@@ -41,7 +42,7 @@ class MagnetModule(_SideModule):
         self.add(self.prism("x", post, 0, x))
         self.cut(self.prism("x", (y, z, k.magnet_r + k.fits.magnet_r), x - k.magnet_h - k.fits.magnet_h, x + 1))
         self.screw_hole()
-        self.site("magnet", (x, y, z), (1, 0, 0))
+        self.site("magnet", (x, y, z), (1, 0, 0), interface=magnet_seat(k))
         self.finish()
 
 
@@ -53,7 +54,7 @@ class HingeModule(_SideModule):
         self.add(self.prism("z", rect(0, self.w, 0, 8.0), self.h - 1, self.h + k.riser))
         self.cut(self.prism("z", (x, y, r), -1, 10), self.prism("z", rect(x - 1, x + 1, -1, 2.5), -1, 10))
         self.screw_hole()
-        self.site("dowel", (x, y, 0), (0, 0, 1))
+        self.site("dowel", (x, y, 0), (0, 0, 1), interface=pin_bore(k))
         self.finish()
 
 

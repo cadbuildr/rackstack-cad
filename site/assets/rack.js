@@ -1,7 +1,7 @@
 // Opens the side walls about the hinges of the CAD model, lifts the rack apart and swaps sizes.
 // Units: cm and degrees.
 const L = window.landmark, calm = matchMedia('(prefers-reduced-motion: reduce)'), D = Math.PI / 180;
-const HX = -10.75, HY = 8.7375, LIFT = { feet: -5, lower_plate: -2.5, lower: 0, rails: 4.5, wall_left: 4.5, wall_right: 4.5, upper: 9, upper_plate: 11.5 };
+const HX = -10.75, HY = 8.7375, LIFT = { feet: -5, lower_plate: -2, lower: 0, rails: 4.5, wall_left: 4.5, wall_right: 4.5, upper: 9, upper_plate: 12.5, screws_bottom: -4, screws_low: 2.5, screws_high: 7, screws_top: 14.5 };
 const now = { wall: 0, right: 0, apart: 0 }; let from = { ...now }, to = { ...now }, t0 = 0, span = 1, running = false, n = 0;
 const slider = document.getElementById('wall'), shown = document.getElementById('wall-deg'), SIZES = ['micro', 'nano', 'mini', 'ten']; let size = 'micro';
 

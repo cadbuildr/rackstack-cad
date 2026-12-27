@@ -24,6 +24,7 @@ from cadbuildr.foundation import (
     plane_from_normal,
 )
 from cadbuildr.foundation.gen.models import BooleanOp
+from cadbuildr.foundation.interfaces import ScrewHole
 
 FAR = 50.0  # how far a cut that opens to the outside runs
 PLANES = {
@@ -103,9 +104,11 @@ class Printed(Part):
         """Straight-sided solid through ``(outline, level)`` rings with equal corner counts."""
         return Loft([self._shape(o, plane, z, at) for o, z in rings], ruled=True)
 
-    def countersink(self, at, out, hole_r, screw, shank, head):
+    def countersink(self, name, grip, at, out, hole_r, screw, shank, head, group="screws"):
         """Screw hole with its head's face at ``at``: ``shank`` deep beyond the cone,
-        ``head`` high above the face, along ``out``."""
+        ``head`` high above the face, along ``out``. The screw passes ``grip``
+        of this part; its interface is ``name``."""
+        self.site(name, at, out, interface=ScrewHole(size=screw.size, depth=grip), group=group)
         x = (0.0, 1.0, 0.0) if abs(out[0]) > 0.5 else (1.0, 0.0, 0.0)
         r = screw.head_r
         rings = [((0.0, 0.0, hole_r), -screw.head_h - shank), ((0.0, 0.0, hole_r), -screw.head_h), ((0.0, 0.0, r), 0.0)]
@@ -113,9 +116,15 @@ class Printed(Part):
             rings.append(((0.0, 0.0, r), head))
         return self.loft((out, x), *rings, at=at)
 
-    def nut_slot(self, at, axis, toward, corner_r, height, hole_r, back, front):
+    def nut_slot(self, name, grip, at, axis, toward, screw, back, front, bridged=False, group="nuts"):
         """Pocket for a nut that slides in from ``toward``, and its screw hole:
-        ``back`` against ``axis``, ``front`` along it."""
+        ``back`` against ``axis``, ``front`` along it. The screw's head is on the
+        ``axis`` side, so the nut bears on that face of the pocket: there sits
+        the interface ``name``. ``grip`` is the material from that face to the joint."""
+        corner_r, height = self.rack.nut_pocket(screw, bridged)
+        hole_r = self.rack.hole_r(screw)
+        seat = tuple(p + height / 2 * a for p, a in zip(at, axis))
+        self.site(name, seat, tuple(-a for a in axis), toward, ScrewHole(size=screw.size, depth=grip - height / 2), group)
         h, f = corner_r / 2, corner_r * math.sqrt(3) / 2
         plane = (axis, toward)
         pocket = [(-corner_r, 0.0), (-h, -f), (FAR, -f), (FAR, f), (-h, f)]
@@ -143,9 +152,12 @@ class Printed(Part):
             self._apply(BooleanOp.INTERSECT, (s,))
 
     # sites
-    def site(self, name, at, out, x=None):
-        """Mating anchor: +Z points out of the part."""
-        self.add_anchor(make_anchor(name, self._place(at), z_axis=self._place(out), x_axis=self._place(x) if x else None))
+    def site(self, name, at, out, x=None, interface=None, group=None):
+        """Mating anchor: +Z points out of the part. ``interface`` says what fits there."""
+        anchor = make_anchor(name, self._place(at), z_axis=self._place(out), x_axis=self._place(x) if x else None)
+        self.add_anchor(anchor)
+        if interface is not None:
+            self.add_interface(interface, anchor, group=group)
 
     def finish(self):
         self.add_operation(self.body)

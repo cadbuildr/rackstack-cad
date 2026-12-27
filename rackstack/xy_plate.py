@@ -8,6 +8,7 @@ from __future__ import annotations
 from cadbuildr.foundation import show
 
 from ._geom import Printed, rect
+from .interfaces import PlateKey
 from .profile import MICRO, Rack
 from .y_bar import key_section, keyway
 
@@ -41,9 +42,9 @@ class XYPlate(Printed):
             self.add(self.loft(plane, *rings, at=(sx * x, sy * y, 0.0)))
         for sx, sy in spots:
             at = (sx * x, sy * y, 0.0)
-            self.cut(self.countersink(at, (0, 0, -1), k.hole_r(screw), screw, 10.0, 1.0))
             name = ("left" if sx < 0 else "right") + ("_front" if sy < 0 else "_back")
-            self.site(name, (at[0], at[1], 0.0), (0, 0, -1), (1, 0, 0))
+            self.cut(self.countersink(f"screw_{name}", h, at, (0, 0, -1), k.hole_r(screw), screw, 10.0, 1.0))
+            self.site(name, at, (0, 0, -1), (-sx, 0, 0), PlateKey(foot=r0, height=h))
 
     def _slits(self, w, d):
         n, wide, end = self.SLITS

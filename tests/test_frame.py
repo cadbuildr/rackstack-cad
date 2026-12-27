@@ -1,4 +1,7 @@
-"""The assembled rack: everything meets, nothing clashes, the walls open."""
+"""The assembled rack: everything meets, nothing clashes, the walls open.
+
+Screws, nuts, pins and magnets are in it. The only overlap is the thread of a
+screw in its own nut."""
 
 from itertools import combinations
 
@@ -36,13 +39,18 @@ def box(body):
     return body[0].min(axis=0), body[0].max(axis=0)
 
 
+def is_thread(a, b):
+    """A nut and a screw: they overlap by the thread, which is drawn as a plain cylinder."""
+    return sorted(("nut" if "nut_" in n else "screw" if "screw_" in n else "") for n in (a, b)) == ["nut", "screw"]
+
+
 def clashes(solids):
     found = {}
     for a, b in combinations(sorted(solids), 2):
         (lo_a, hi_a), (lo_b, hi_b) = box(solids[a]), box(solids[b])
         if (np.minimum(hi_a, hi_b) - np.maximum(lo_a, lo_b) > 1e-3).all():
             volume = solid_overlap(solids[a], solids[b])[0]
-            if volume > 0.05:
+            if volume > (12.0 if is_thread(a, b) else 0.05):
                 found[a, b] = round(volume, 2)
     return found
 
@@ -50,7 +58,7 @@ def clashes(solids):
 @pytest.mark.parametrize("rack", [rs.NANO, rs.MICRO, rs.MINI, TEN_INCH], ids=["nano", "micro", "mini", "ten_inch"])
 def test_the_rack_closes_without_clashes(rack):
     solids = bodies(rack)
-    assert len(solids) == (18 if rack.side_walls else 14)
+    assert len(solids) == (18 + 68 if rack.side_walls else 14 + 64)
     assert clashes(solids) == {}
     # the last bars land where the profile says, whichever way round they were reached
     for level, z in (("lower", 0.0), ("upper", rack.total_h)):

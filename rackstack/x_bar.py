@@ -9,6 +9,7 @@ from __future__ import annotations
 from cadbuildr.foundation import show
 
 from ._geom import Printed, rect
+from .interfaces import DovetailSlot
 from .joints import dovetail, snap_ridge
 from .profile import MICRO, Rack
 
@@ -43,13 +44,15 @@ class XBar(Printed):
         ridge = face + s * 0.1
         self.add(snap_ridge(self, "x", (ridge, 2.0), 26.0, 28.0))
         slot = dovetail(
-            self, k.dovetail_at, face + s, 12.0 + play, 15.0 + play, 1.0 + play, k.bar_h,
+            self, k.dovetail_at, face + s, k.dovetail[0] + play, k.dovetail[1] + play, 1.0 + play, k.bar_h,
             foot=(0.5, 1.05), plane=((0, 0, 1), (0, s, 0)),
         )  # fmt: skip
         self.cut(slot, snap_ridge(self, "x", (ridge, 13.5), 26.0, 28.0))
         x, z = k.frame_screw_at
-        self.cut(self.countersink((x, face + s * k.end_wall, z), (0, s, 0), k.hole_r(k.frame_screw), k.frame_screw, 10.0, 10.0))
-        self.site("far" if far else "near", (x, face, z), (0, -s, 0), (0, 0, 1))
+        end, at = "far" if far else "near", (x, face + s * k.end_wall, z)
+        self.cut(self.countersink(f"screw_{end}", k.end_wall, at, (0, s, 0), k.hole_r(k.frame_screw), k.frame_screw, 10.0, 10.0))
+        slot = DovetailSlot(neck=k.dovetail[0], head=k.dovetail[1], height=k.bar_h)
+        self.site(end, (x, face, z), (0, -s, 0), (0, 0, 1), slot)
 
 
 if __name__ == "__main__":

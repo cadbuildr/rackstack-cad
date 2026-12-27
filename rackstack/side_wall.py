@@ -12,6 +12,8 @@ import math
 from cadbuildr.foundation import show
 
 from ._geom import FAR, Printed, rect
+from .hardware import magnet_seat, pin_bore
+from .interfaces import WallEnd
 from .profile import MICRO, Rack
 
 
@@ -26,6 +28,7 @@ class SideWall(Printed):
             raise ValueError("this rack has no side walls")
         self.start(mirrored=side == "right")
         self.rack = rack
+        self.side = side
         self.w, self.d, self.h, self.t = rack.wall_w, rack.y_bar_len, rack.wall_len_z, rack.side_wall_t
         self._shell()
         self._finger_notch()
@@ -69,7 +72,7 @@ class SideWall(Printed):
                 self.loft("x", ((k.magnet_y, z, wide), self.t), ((k.magnet_y, z, r), face)),
             )
             self.cut(self.prism("x", (k.magnet_y, z, k.magnet_r + k.fits.magnet_r), face - deep, face + 1))
-            self.site(f"magnet_{name}", (face, k.magnet_y, z), (1, 0, 0))
+            self.site(f"magnet_{name}", (face, k.magnet_y, z), (1, 0, 0), interface=magnet_seat(k))
 
     def _hinge(self):
         k, d, h = self.rack, self.d, self.h
@@ -85,8 +88,8 @@ class SideWall(Printed):
         for name, z0, z1, out in (("lower", 0.0, deep, -1), ("upper", h, h - deep, 1)):
             end = z0 + out
             self.cut(self.prism("z", (x, y, k.dowel_r + k.fits.radius), z1, end))
-            self.site(f"dowel_{name}", (x, y, z1), (0, 0, out))
-        self.site("hinge", (x, y, 0), (0, 0, -1), (1, 0, 0))
+            self.site(f"dowel_{name}", (x, y, z1), (0, 0, out), interface=pin_bore(k))
+        self.site("hinge", (x, y, 0), (0, 0, -1), (1, 0, 0), WallEnd(pin=2 * k.dowel_r))
 
     def _vents(self):
         wide, y, z, spacing = self.VENT
