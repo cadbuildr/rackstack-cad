@@ -22,6 +22,21 @@ wheels = [
 ]
 
 [[package]]
+name = "cadbuildr-fabrication"
+version = "0.2.4"
+source = { registry = "https://hub.cadbuildr.com/pypi/cadbuildr/simple" }
+dependencies = [
+    { name = "cadbuildr-foundation" },
+    { name = "cadbuildr-stdlib" },
+    { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.11.*'" },
+    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+]
+wheels = [
+    { url = "https://hub.cadbuildr.com/pypi/cadbuildr/fabrication/files/f37831bef2e0e87c8d0442f5090bee43bd9eb045a8376dcd710d6ffd7ee242e2/cadbuildr_fabrication-0.2.4-py3-none-any.whl", hash = "sha256:f37831bef2e0e87c8d0442f5090bee43bd9eb045a8376dcd710d6ffd7ee242e2" },
+]
+
+[[package]]
 name = "cadbuildr-foundation"
 version = "0.4.2"
 source = { registry = "https://pypi.org/simple" }
@@ -55,13 +70,13 @@ wheels = [
 
 [[package]]
 name = "cadbuildr-stdlib"
-version = "0.6.4"
+version = "0.6.5"
 source = { registry = "https://hub.cadbuildr.com/pypi/cadbuildr/simple" }
 dependencies = [
     { name = "cadbuildr-foundation" },
 ]
 wheels = [
-    { url = "https://hub.cadbuildr.com/pypi/cadbuildr/stdlib/files/e8d1f136a9c0dd3ab99b9b20f4a25116a8677a80313ca819abf9d2c9e71bc8a8/cadbuildr_stdlib-0.6.4-py3-none-any.whl", hash = "sha256:e8d1f136a9c0dd3ab99b9b20f4a25116a8677a80313ca819abf9d2c9e71bc8a8" },
+    { url = "https://hub.cadbuildr.com/pypi/cadbuildr/stdlib/files/43937672bb88ef17163b260fbacac2fdd2f516910d8fae10ad2e52b977861f38/cadbuildr_stdlib-0.6.5-py3-none-any.whl", hash = "sha256:43937672bb88ef17163b260fbacac2fdd2f516910d8fae10ad2e52b977861f38" },
 ]
 
 [[package]]
@@ -616,6 +631,7 @@ name = "rackstack-cad"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "cadbuildr-fabrication" },
     { name = "cadbuildr-foundation" },
     { name = "cadbuildr-stdlib" },
     { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
@@ -636,8 +652,9 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "cadbuildr-fabrication", specifier = ">=0.2.4,<0.3", index = "https://hub.cadbuildr.com/pypi/cadbuildr/simple" },
     { name = "cadbuildr-foundation", specifier = ">=0.4.2,<0.5.0" },
-    { name = "cadbuildr-stdlib", specifier = ">=0.6.2,<0.7", index = "https://hub.cadbuildr.com/pypi/cadbuildr/simple" },
+    { name = "cadbuildr-stdlib", specifier = ">=0.6.5,<0.7", index = "https://hub.cadbuildr.com/pypi/cadbuildr/simple" },
     { name = "numpy", specifier = ">=2.0" },
 ]
 
