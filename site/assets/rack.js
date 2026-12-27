@@ -36,12 +36,16 @@ const run = () => { if (!running) { running = true; requestAnimationFrame(frame)
 function aim(goal, ms = 1400) { from = { ...now }; to = { ...to, ...goal }; t0 = performance.now(); span = ms; run(); }
 
 const parts = [...Object.keys(LIFT), ...FIX], only = document.getElementById('parts');
+// on a phone the part controls start folded, so the panel leaves the rack in sight
+const fold = document.getElementById('open-parts'), phone = matchMedia('(max-width: 860px)');
+fold.open = !phone.matches; phone.addEventListener('change', () => { fold.open = !phone.matches; });
 function pick(s) {
   size = s; L.solo = true; const show = new Set(s === 'micro' ? parts : [s]);
   for (const l of Object.values(L.layers)) l.goal = show.has(l.name) ? 1 : 0;
   L.enterLayers?.(); for (const k of show) if (L.layers[k].state === 'idle') load(k);
   document.querySelectorAll('[data-size]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.size === s)));
-  only.disabled = s !== 'micro'; document.querySelectorAll('[data-layer]').forEach(b => { b.checked = s === 'micro'; });
+  only.disabled = s !== 'micro'; fold.classList.toggle('off', only.disabled); fold.firstElementChild.tabIndex = only.disabled ? -1 : 0; if (only.disabled && phone.matches) fold.open = false;
+  document.querySelectorAll('[data-layer]').forEach(b => { b.checked = s === 'micro'; });
   document.querySelectorAll('[data-of]').forEach(d => { d.hidden = d.dataset.of !== s; }); apply();
 }
 // the camera steps back for the lifted parts
@@ -53,7 +57,7 @@ if (L) {
   addEventListener('chapter', e => { const v = e.detail.view; L.solo = !v.row; if (v.free) pick('micro'); aim({ wall: v.wall ?? 0, right: v.right ?? 0, apart: v.apart ?? 0 }); });
   slider.addEventListener('input', () => { now.wall = to.wall = from.wall = now.right = to.right = from.right = +slider.value; apply(); });
   document.getElementById('apart').addEventListener('click', () => { aim({ apart: to.apart ? 0 : 1 }); stand(); });
-  document.querySelectorAll('[data-size]').forEach(b => b.addEventListener('click', () => { pick(b.dataset.size); stand(); }));
+  document.querySelectorAll('[data-size]').forEach(b => b.addEventListener('click', () => { const was = fold.open; pick(b.dataset.size); stand(); (was === fold.open ? b : b.closest('.sheet')).scrollIntoView({ block: 'nearest' }); }));
   let seen = 0, tries = 0, again = 0; const all = Object.values(L.layers);
   setInterval(() => {
     for (const k of parts) if (L.layers[k].group) L.layers[k].hi = 40; // the lifted parts are higher than they load

@@ -8,6 +8,6 @@
 .first .say p { font-size: 1.1875rem; max-width: 27rem; }
 .sizes { display: grid; grid-template-columns: repeat(4, 1fr); gap: .35rem; margin-top: .9rem; }
 .sizes button { padding: .55rem .2rem; } .sizes button[aria-pressed=true] { background: var(--accent-deep); border-color: var(--accent-deep); color: #fff; }
-.play .size { margin: .8rem 0 0; font-size: .9375rem; } .play fieldset.tools { border: 0; padding: 0; margin: 0; } .play fieldset:disabled { display: none; }
+.play .size { margin: .8rem 0 0; font-size: .9375rem; line-height: 1.4; min-height: 2.8em; } .play fieldset.tools { border: 0; padding: 0; margin: 0; } .play summary { margin-top: .5rem; padding: .45rem 0; font-weight: 600; cursor: pointer; } .play summary span { font-weight: 400; font-size: .875rem; margin-left: .35rem; } .play .off { opacity: .45; } .play .off summary, .play .off fieldset * { pointer-events: none; }
 .play .checks { grid-template-columns: 1fr 1fr; margin-top: .9rem; }
 @media (max-width: 860px) { .first h1 { font-size: clamp(3rem, 17vw, 4.6rem); } .first .say p { font-size: 1rem; } .first .say { margin-block: 65vh 0; } }
